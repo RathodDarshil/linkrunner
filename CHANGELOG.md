@@ -1,3 +1,11 @@
+## 5.4.0
+
+**Added**
+
+- `setPreinstallAttribution({required String campaign, String? partner, String? siteId})` attributes an install to an OEM or carrier preload campaign. Call it before `init`. A blank campaign is ignored with a warning.
+- Bundles native Android SDK `io.linkrunner:android-sdk:5.4.0`, which also reads OEM preload markers on the device automatically during `init`. No app code is needed for that.
+- iOS: `setPreinstallAttribution` is a no-op. iOS is unchanged (`LinkrunnerKit 5.3.1`).
+
 ## 5.3.1
 
 **Added**
