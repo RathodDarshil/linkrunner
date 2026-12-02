@@ -346,6 +346,33 @@ class LinkRunner {
     }
   }
 
+  /// Attribute this install to an OEM or carrier preload campaign. Call before init().
+  ///
+  /// Android only; a blank campaign is ignored. On iOS this is a no-op.
+  ///
+  /// - Parameter campaign: The preload campaign name (required)
+  /// - Parameter partner: The preload partner, for example the phone maker or carrier
+  /// - Parameter siteId: The partner's site or placement id
+  Future<void> setPreinstallAttribution({
+    required String campaign,
+    String? partner,
+    String? siteId,
+  }) async {
+    try {
+      await LinkRunnerNativeBridge.setPreinstallAttribution(
+        campaign: campaign,
+        partner: partner,
+        siteId: siteId,
+      );
+    } catch (e) {
+      developer.log(
+        'Linkrunner: Failed to set preinstall attribution',
+        name: packageName,
+        error: e,
+      );
+    }
+  }
+
   /// Check if AAID (Google Advertising ID) collection is currently disabled on Android
   /// Returns true if AAID collection is disabled, false otherwise
   /// 
