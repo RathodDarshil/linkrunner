@@ -346,22 +346,29 @@ class LinkRunner {
     }
   }
 
-  /// Attribute this install to an OEM or carrier preload campaign. Call before init().
+  /// Attribute this install to an OEM or carrier preload partner. Call before init().
   ///
-  /// Android only; a blank campaign is ignored. On iOS this is a no-op.
+  /// Android only; a blank partner is ignored. On iOS this is a no-op.
   ///
-  /// - Parameter campaign: The preload campaign name (required)
-  /// - Parameter partner: The preload partner, for example the phone maker or carrier
+  /// - Parameter partner: The preload partner, for example the phone maker or carrier (required)
+  /// - Parameter campaign: The preload campaign name
   /// - Parameter siteId: The partner's site or placement id
   Future<void> setPreinstallAttribution({
-    required String campaign,
-    String? partner,
+    required String partner,
+    String? campaign,
     String? siteId,
   }) async {
+    if (partner.trim().isEmpty) {
+      developer.log(
+        'Linkrunner: setPreinstallAttribution ignored, partner is required',
+        name: packageName,
+      );
+      return;
+    }
     try {
       await LinkRunnerNativeBridge.setPreinstallAttribution(
-        campaign: campaign,
         partner: partner,
+        campaign: campaign,
         siteId: siteId,
       );
     } catch (e) {
