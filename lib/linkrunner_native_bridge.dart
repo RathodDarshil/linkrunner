@@ -328,16 +328,16 @@ class LinkRunnerNativeBridge {
     }
   }
 
-  /// Attribute this install to an OEM or carrier preload campaign. Android only; no-op on iOS.
+  /// Attribute this install to an OEM or carrier preload partner. Android only; no-op on iOS.
   static Future<void> setPreinstallAttribution({
-    required String campaign,
-    String? partner,
+    required String partner,
+    String? campaign,
     String? siteId,
   }) async {
     try {
       await _channel.invokeMethod('setPreinstallAttribution', {
-        'campaign': campaign,
-        if (partner != null) 'partner': partner,
+        'partner': partner,
+        if (campaign != null) 'campaign': campaign,
         if (siteId != null) 'siteId': siteId,
       });
       developer.log('Preinstall attribution set successfully', name: packageName);

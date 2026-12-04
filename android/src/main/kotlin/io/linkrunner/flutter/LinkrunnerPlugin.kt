@@ -148,11 +148,11 @@ class LinkrunnerPlugin: FlutterPlugin, MethodCallHandler {
                 }
             }
             "setPreinstallAttribution" -> {
-                val campaign = call.argument<String>("campaign")
-                if (campaign != null) {
-                    setPreinstallAttribution(campaign, call.argument<String>("partner"), call.argument<String>("siteId"), result)
+                val partner = call.argument<String>("partner")
+                if (!partner.isNullOrBlank()) {
+                    setPreinstallAttribution(partner, call.argument<String>("campaign"), call.argument<String>("siteId"), result)
                 } else {
-                    result.error("INVALID_ARGUMENT", "campaign parameter is required", null)
+                    result.error("INVALID_ARGUMENT", "partner parameter is required", null)
                 }
             }
             "isAaidCollectionDisabled" -> {
@@ -538,9 +538,9 @@ class LinkrunnerPlugin: FlutterPlugin, MethodCallHandler {
         }
     }
 
-    private fun setPreinstallAttribution(campaign: String, partner: String?, siteId: String?, result: Result) {
+    private fun setPreinstallAttribution(partner: String, campaign: String?, siteId: String?, result: Result) {
         try {
-            NativeLinkRunner.getInstance().setPreinstallAttribution(campaign, partner, siteId)
+            NativeLinkRunner.getInstance().setPreinstallAttribution(partner, campaign, siteId)
             result.success(null)
         } catch (e: Exception) {
             result.error("SET_PREINSTALL_ATTRIBUTION_FAILED", e.message, null)

@@ -32,24 +32,31 @@ void main() {
   }
 
   group('setPreinstallAttribution', () {
-    test('forwards campaign, partner and siteId', () async {
+    test('forwards partner, campaign and siteId', () async {
       await LinkRunner().setPreinstallAttribution(
-        campaign: 'oem_q4',
         partner: 'acme_oem',
+        campaign: 'oem_q4',
         siteId: 'site_7',
       );
 
       expect(preinstallArgs(), {
-        'campaign': 'oem_q4',
         'partner': 'acme_oem',
+        'campaign': 'oem_q4',
         'siteId': 'site_7',
       });
     });
 
-    test('omits partner and siteId when not passed', () async {
-      await LinkRunner().setPreinstallAttribution(campaign: 'oem_q4');
+    test('omits campaign and siteId when not passed', () async {
+      await LinkRunner().setPreinstallAttribution(partner: 'acme_oem');
 
-      expect(preinstallArgs(), {'campaign': 'oem_q4'});
+      expect(preinstallArgs(), {'partner': 'acme_oem'});
+    });
+
+    test('blank partner is not sent to the platform', () async {
+      await LinkRunner().setPreinstallAttribution(partner: '');
+      await LinkRunner().setPreinstallAttribution(partner: '   ', campaign: 'oem_q4');
+
+      expect(calls.where((c) => c.method == 'setPreinstallAttribution'), isEmpty);
     });
 
     test('does not throw when the platform call fails', () async {
@@ -57,7 +64,7 @@ void main() {
           throw PlatformException(code: 'SET_PREINSTALL_ATTRIBUTION_FAILED');
 
       await expectLater(
-        LinkRunner().setPreinstallAttribution(campaign: 'oem_q4'),
+        LinkRunner().setPreinstallAttribution(partner: 'acme_oem'),
         completes,
       );
       expect(calls.single.method, 'setPreinstallAttribution');
@@ -68,7 +75,7 @@ void main() {
           .setMockMethodCallHandler(channel, null);
 
       await expectLater(
-        LinkRunner().setPreinstallAttribution(campaign: 'oem_q4'),
+        LinkRunner().setPreinstallAttribution(partner: 'acme_oem'),
         completes,
       );
     });
