@@ -1,15 +1,17 @@
 import Flutter
 import UIKit
+#if !LINKRUNNER_VENDORED
 import LinkrunnerKit
+#endif
 
-@objc
-public class SwiftLinkrunnerPlugin: NSObject, FlutterPlugin {
+@objc(LinkrunnerPlugin)
+public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     private var isInitialized: Bool = false
     
     @objc
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "linkrunner_native", binaryMessenger: registrar.messenger())
-        let instance = SwiftLinkrunnerPlugin()
+        let instance = LinkrunnerPlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
     }
 
@@ -321,8 +323,8 @@ public class SwiftLinkrunnerPlugin: NSObject, FlutterPlugin {
         }
 
         // Convert string enum values to iOS SDK enum types
-        let paymentType = LinkrunnerKit.PaymentType(rawValue: type) ?? LinkrunnerKit.PaymentType.default
-        let paymentStatus = LinkrunnerKit.PaymentStatus(rawValue: status) ?? LinkrunnerKit.PaymentStatus.completed
+        let paymentType = PaymentType(rawValue: type) ?? PaymentType.default
+        let paymentStatus = PaymentStatus(rawValue: status) ?? PaymentStatus.completed
 
         Task {
             do {

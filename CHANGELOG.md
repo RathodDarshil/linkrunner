@@ -4,7 +4,16 @@
 
 - `setPreinstallAttribution({required String partner, String? campaign, String? siteId})` attributes an install to an OEM or carrier preload partner. Call it before `init`. A blank partner is ignored with a warning; `campaign` and `siteId` are optional.
 - Bundles native Android SDK `io.linkrunner:android-sdk:5.4.0`, which also reads OEM preload markers on the device automatically during `init`. No app code is needed for that. A plain value in a preload file (for example `com.example.app=huawei`) is read as the partner; a JSON value can also carry the campaign (`c`) and site (`site_id`). This matches the format of existing `pre_install` files.
-- iOS: `setPreinstallAttribution` is a no-op. iOS is unchanged (`LinkrunnerKit 5.3.1`).
+- iOS: `setPreinstallAttribution` is a no-op. iOS is unchanged (bundled `LinkrunnerKit` 5.3.2).
+
+## 5.3.2
+
+**Fixed**
+
+- iOS: the bundled `LinkrunnerKit` is now 5.3.2, which fixes the App Store Connect rejection ITMS-91064 ("NSPrivacyTracking must be true if NSPrivacyTrackingDomains isn't empty") seen on builds with 5.3.1. The SDK's privacy manifest now sets `NSPrivacyTracking` to `false` with no tracking domains. Collected data types are unchanged, and the IDFA is still read only after ATT is authorised. Run `pod install` after upgrading.
+- iOS: the iOS SDK is now bundled with the plugin, so installs no longer need CocoaPods trunk (read-only since 2 December 2026) and always ship the 5.3.2 privacy manifest. No app changes needed.
+- iOS: the plugin now supports Swift Package Manager. With SPM on (Flutter 3.44 and later), it pulls `LinkrunnerKit` 5.3.2 from https://github.com/linkrunner-labs/linkrunner-ios. CocoaPods keeps working as before.
+- Android is unchanged (`io.linkrunner:android-sdk:5.3.0`).
 
 ## 5.3.1
 
