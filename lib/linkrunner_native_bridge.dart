@@ -328,6 +328,26 @@ class LinkRunnerNativeBridge {
     }
   }
 
+  /// Attribute this install to an OEM or carrier preload partner. Android only; no-op on iOS.
+  static Future<void> setPreinstallAttribution({
+    required String partner,
+    String? campaign,
+    String? siteId,
+  }) async {
+    try {
+      await _channel.invokeMethod('setPreinstallAttribution', {
+        'partner': partner,
+        if (campaign != null) 'campaign': campaign,
+        if (siteId != null) 'siteId': siteId,
+      });
+      developer.log('Preinstall attribution set successfully', name: packageName);
+    } on PlatformException catch (e) {
+      developer.log('Failed to set preinstall attribution: ${e.message}',
+          error: e, name: packageName);
+      rethrow;
+    }
+  }
+
   /// Set the Google Ads consent state, normally from your Consent Management Platform.
   /// Supported on iOS and Android.
   static Future<void> setConsent(LRConsent consent) async {

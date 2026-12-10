@@ -103,6 +103,10 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
                 result(FlutterError(code: "INVALID_ARGUMENT", message: "enabled parameter is required", details: nil))
             }
             
+        case "setPreinstallAttribution":
+            // Preload attribution is Android only, so iOS accepts the call and does nothing.
+            result(nil)
+
         case "setConsent":
             let args = call.arguments as? [String: Any]
             setConsent(args: args ?? [:], result: result)

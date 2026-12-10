@@ -1,3 +1,11 @@
+## 5.4.0
+
+**Added**
+
+- `setPreinstallAttribution({required String partner, String? campaign, String? siteId})` attributes an install to an OEM or carrier preload partner. Call it before `init`. A blank partner is ignored with a warning; `campaign` and `siteId` are optional.
+- Bundles native Android SDK `io.linkrunner:android-sdk:5.4.0`, which also reads OEM preload markers on the device automatically during `init`. No app code is needed for that. A plain value in a preload file (for example `com.example.app=huawei`) is read as the partner; a JSON value can also carry the campaign (`c`) and site (`site_id`). This matches the format of existing `pre_install` files.
+- iOS: `setPreinstallAttribution` is a no-op. iOS is unchanged (bundled `LinkrunnerKit` 5.3.2).
+
 ## 5.3.2
 
 **Fixed**

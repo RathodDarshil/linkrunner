@@ -13,7 +13,7 @@ import 'models/lr_user_data.dart';
 class LinkRunner {
   static final LinkRunner _singleton = LinkRunner._internal();
 
-  final String packageVersion = '5.3.2';
+  final String packageVersion = '5.4.0';
 
   String? token;
 
@@ -340,6 +340,40 @@ class LinkRunner {
     } catch (e) {
       developer.log(
         'Linkrunner: Failed to ${disabled ? 'disable' : 'enable'} AAID collection',
+        name: packageName,
+        error: e,
+      );
+    }
+  }
+
+  /// Attribute this install to an OEM or carrier preload partner. Call before init().
+  ///
+  /// Android only; a blank partner is ignored. On iOS this is a no-op.
+  ///
+  /// - Parameter partner: The preload partner, for example the phone maker or carrier (required)
+  /// - Parameter campaign: The preload campaign name
+  /// - Parameter siteId: The partner's site or placement id
+  Future<void> setPreinstallAttribution({
+    required String partner,
+    String? campaign,
+    String? siteId,
+  }) async {
+    if (partner.trim().isEmpty) {
+      developer.log(
+        'Linkrunner: setPreinstallAttribution ignored, partner is required',
+        name: packageName,
+      );
+      return;
+    }
+    try {
+      await LinkRunnerNativeBridge.setPreinstallAttribution(
+        partner: partner,
+        campaign: campaign,
+        siteId: siteId,
+      );
+    } catch (e) {
+      developer.log(
+        'Linkrunner: Failed to set preinstall attribution',
         name: packageName,
         error: e,
       );
