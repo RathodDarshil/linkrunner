@@ -3,6 +3,8 @@
 **Fixed**
 
 - iOS: the bundled `LinkrunnerKit` is now 5.3.2, which fixes the App Store Connect rejection ITMS-91064 ("NSPrivacyTracking must be true if NSPrivacyTrackingDomains isn't empty") seen on builds with 5.3.1. The SDK's privacy manifest now sets `NSPrivacyTracking` to `false` with no tracking domains. Collected data types are unchanged, and the IDFA is still read only after ATT is authorised. Run `pod install` after upgrading.
+- iOS: the iOS SDK is now bundled with the plugin, so installs no longer need CocoaPods trunk (read-only since 2 December 2026) and always ship the 5.3.2 privacy manifest. No app changes needed.
+- iOS: the plugin now supports Swift Package Manager. With SPM on (Flutter 3.44 and later), it pulls `LinkrunnerKit` 5.3.2 from https://github.com/linkrunner-labs/linkrunner-ios. CocoaPods keeps working as before.
 - Android is unchanged (`io.linkrunner:android-sdk:5.3.0`).
 
 ## 5.3.1
