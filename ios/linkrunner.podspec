@@ -27,6 +27,7 @@ user event tracking, and payment analytics for Flutter applications.
     'DEFINES_MODULE' => 'YES', 
     'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386',
     'CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES' => 'YES',
-    'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) LINKRUNNER_VENDORED'
+    'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) LINKRUNNER_VENDORED',
+    'SWIFT_OPTIMIZATION_LEVEL' => '-Osize'
   }
 end
