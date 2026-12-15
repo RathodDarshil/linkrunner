@@ -5,6 +5,13 @@
 - Android SDK bumped to `io.linkrunner:android-sdk:5.3.1`. The Play install referrer is no longer read on the main thread. The SDK called `getInstallReferrer()`, a blocking binder call to the Play Store, inside a callback that Android delivers on the main thread. On devices where the Play Store answered slowly this blocked the UI thread during `init` and caused ANRs ("Input dispatching timed out", "Slow Binder call" in `BaseProxy`). The call now runs on a background thread. No app changes needed.
 - iOS is unchanged (`LinkrunnerKit` 5.3.2).
 
+## 5.6.0
+
+**Changed**
+
+- Android SDK bumped to `io.linkrunner:android-sdk:5.6.0` and iOS SDK to `LinkrunnerKit` 5.5.0. `device_data` now carries build facts (debuggable flag, installer, emulator, App Store environment) so Linkrunner can tell a local or test build from a store install. Every value comes from the OS and none identifies the device or user.
+- No API changes.
+
 ## 5.5.0
 
 **Changed**
