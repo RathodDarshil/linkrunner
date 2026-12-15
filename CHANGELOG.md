@@ -4,7 +4,7 @@
 - Bundles native Android SDK `io.linkrunner:android-sdk:5.4.0`, which also reads OEM preload markers on the device automatically during `init`. No app code is needed for that. A plain value in a preload file (for example `com.example.app=huawei`) is read as the partner; a JSON value can also carry the campaign (`c`) and site (`site_id`). This matches the format of existing `pre_install` files.
 - iOS: `setPreinstallAttribution` is a no-op. iOS is unchanged (`LinkrunnerKit 5.3.1`).
 
-## 5.3.3
+## 5.7.0
 
 **Fixed**
 
