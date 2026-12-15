@@ -5,6 +5,16 @@
 - Android SDK bumped to `io.linkrunner:android-sdk:5.3.1`. The Play install referrer is no longer read on the main thread. The SDK called `getInstallReferrer()`, a blocking binder call to the Play Store, inside a callback that Android delivers on the main thread. On devices where the Play Store answered slowly this blocked the UI thread during `init` and caused ANRs ("Input dispatching timed out", "Slow Binder call" in `BaseProxy`). The call now runs on a background thread. No app changes needed.
 - iOS is unchanged (`LinkrunnerKit` 5.3.2).
 
+## 5.4.0
+
+**Changed**
+
+- Android SDK bumped to `io.linkrunner:android-sdk:5.4.0`. The SDK is much smaller: about 397 KB instead of 1,179 KB in an app with no other libraries, and about 312 KB instead of 372 KB in an app that already ships OkHttp, Gson and AndroidX. Requests, headers and signatures are unchanged. It no longer pulls in `appcompat`, `core-ktx`, `lifecycle-runtime-ktx`, `lifecycle-process`, `work-runtime`, `retrofit`, `converter-gson`, `gson`, `okhttp`, `play-services-ads-identifier` or `kotlinx-coroutines-play-services`. If your app uses any of these without declaring them itself, add them to your `build.gradle`.
+- iOS SDK bumped to `LinkrunnerKit` 5.3.3. The ODM lookup now returns on its 5 second timeout even if Google's callback never arrives, the raw `odm_info` value is no longer printed in debug builds, and requests queued before a relaunch are no longer sent without signature headers.
+- The bundled iOS SDK is compiled for size (`-Osize`), so it adds about 16% less code.
+- The Android plugin now declares `kotlinx-coroutines-android` and `androidx.annotation`, which it compiles against, instead of getting them from the SDK.
+- No API changes.
+
 ## 5.3.2
 
 **Fixed**

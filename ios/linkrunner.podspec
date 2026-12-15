@@ -2,7 +2,7 @@ Pod::Spec.new do |s|
   s.name             = 'linkrunner'
   # Keep in step with pubspec.yaml — these drifted apart previously (pubspec 4.0.1
   # against podspec 3.4.0).
-  s.version          = '5.3.3'
+  s.version          = '5.4.0'
   s.summary          = 'Linkrunner MMP SDK for Flutter: install attribution, deferred deep linking, in-app events, revenue and SKAN.'
   s.description      = <<-DESC
 Flutter Package for linkrunner.io - Advanced app attribution and link tracking service. 
@@ -27,6 +27,7 @@ user event tracking, and payment analytics for Flutter applications.
     'DEFINES_MODULE' => 'YES', 
     'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386',
     'CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES' => 'YES',
-    'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) LINKRUNNER_VENDORED'
+    'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) LINKRUNNER_VENDORED',
+    'SWIFT_OPTIMIZATION_LEVEL' => '-Osize'
   }
 end
