@@ -1,3 +1,22 @@
+## 5.4.0
+
+**Changed**
+
+- Android SDK bumped to `io.linkrunner:android-sdk:5.4.0` and iOS SDK to `LinkrunnerKit` 5.4.0:
+  - `init` is sent once per app open. An `init` called while the app is in the background (a push, a background job) waits in memory and is sent when the app is opened. The first `init` after an install is always sent right away. App opens, active users and retention will be lower for apps that receive many pushes, because pushes were counted as app opens before.
+  - Every request also sends the project token and install id as headers, `X-LR-Project-Token` and `X-LR-Install-Id`. Request bodies and signatures are unchanged.
+  - Android: requests share one connection while it is open, instead of making a new one each time.
+  - Requests that cannot be sent are kept for 30 days instead of 7. On Android, plain events are also sent by the background job, so they no longer wait for the next app open.
+  - Every event gets an `event_id` when you don't pass one, so an event that is sent twice is counted once.
+  - `getAttributionData` returns the answer saved on the device when the app is in the background, and once an answer was received 24 hours or more after install. With nothing saved it asks the server, as before.
+
+**Fixed**
+
+- `trackEvent`, `signup`, `setUserData`, `setCustomerUserId`, `setAdditionalData`, `setPushToken`, `capturePayment` and `removePayment` called before `init` are kept in memory and sent after it. Before, they were rejected on iOS, and on Android they waited 10 seconds and failed.
+- iOS: the same calls made while `init` is still running are no longer rejected with `NOT_INITIALIZED`.
+
+Run a native rebuild after upgrading.
+
 ## 5.3.3
 
 **Fixed**

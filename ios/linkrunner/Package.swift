@@ -12,7 +12,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", exact: "5.3.2")
+        .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", exact: "5.4.0")
     ],
     targets: [
         .target(

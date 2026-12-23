@@ -185,11 +185,6 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     }
     
     private func signup(userData: [String: Any], data: [String: Any]?, result: @escaping FlutterResult) {
-        guard isInitialized else {
-            result(FlutterError(code: "NOT_INITIALIZED", message: "SDK not initialized", details: nil))
-            return
-        }
-        
         let userDataObj = UserData(
             id: userData["id"] as? String,
             name: userData["name"] as? String,
@@ -224,11 +219,6 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     }
     
     private func setUserData(userData: [String: Any], result: @escaping FlutterResult) {
-        guard isInitialized else {
-            result(FlutterError(code: "NOT_INITIALIZED", message: "SDK not initialized", details: nil))
-            return
-        }
-        
         // Convert Flutter dictionary to SDK's UserData (matching Android field names)
         let userDataObj = UserData(
             id: userData["id"] as? String,
@@ -264,11 +254,6 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     }
     
     private func setAdditionalData(integrationData: [String: Any], result: @escaping FlutterResult) {
-        guard isInitialized else {
-            result(FlutterError(code: "NOT_INITIALIZED", message: "SDK not initialized", details: nil))
-            return
-        }
-        
         // Convert Flutter dictionary to SDK's IntegrationData (matching Android field names)
         let integrationDataObj = IntegrationData(
             clevertapId: integrationData["clevertap_id"] as? String
@@ -291,11 +276,6 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     }
     
     private func trackEvent(eventName: String, eventData: [String: Any]?, eventId: String?, result: @escaping FlutterResult) {
-        guard isInitialized else {
-            result(FlutterError(code: "NOT_INITIALIZED", message: "SDK not initialized", details: nil))
-            return
-        }
-        
         Task {
             do {
                 try await LinkrunnerSDK.shared.trackEvent(eventName: eventName, eventData: eventData, eventId: eventId)
@@ -313,11 +293,6 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     }
     
     private func capturePayment(userId: String, amount: Double, paymentId: String, type: String, status: String, eventData: [String: Any]?, result: @escaping FlutterResult) {
-        guard isInitialized else {
-            result(FlutterError(code: "NOT_INITIALIZED", message: "SDK not initialized", details: nil))
-            return
-        }
-
         // Convert string enum values to iOS SDK enum types
         let paymentType = PaymentType(rawValue: type) ?? PaymentType.default
         let paymentStatus = PaymentStatus(rawValue: status) ?? PaymentStatus.completed
@@ -346,11 +321,6 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     }
     
     private func removePayment(userId: String?, paymentId: String?, result: @escaping FlutterResult) {
-        guard isInitialized else {
-            result(FlutterError(code: "NOT_INITIALIZED", message: "SDK not initialized", details: nil))
-            return
-        }
-        
         Task {
             do {
                 try await LinkrunnerSDK.shared.removePayment(
@@ -393,11 +363,6 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     }
     
     private func setPushToken(pushToken: String, result: @escaping FlutterResult) {
-        guard isInitialized else {
-            result(FlutterError(code: "NOT_INITIALIZED", message: "SDK not initialized", details: nil))
-            return
-        }
-        
         Task {
             do {
                 try await LinkrunnerSDK.shared.setPushToken(pushToken)
@@ -415,11 +380,6 @@ public class LinkrunnerPlugin: NSObject, FlutterPlugin {
     }
 
     private func setCustomerUserId(userId: String, result: @escaping FlutterResult) {
-        guard isInitialized else {
-            result(FlutterError(code: "NOT_INITIALIZED", message: "SDK not initialized", details: nil))
-            return
-        }
-
         Task {
             do {
                 try await LinkrunnerSDK.shared.setCustomerUserId(userId)
