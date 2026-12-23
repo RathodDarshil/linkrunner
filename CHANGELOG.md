@@ -14,6 +14,7 @@
 **Fixed**
 
 - `trackEvent`, `signup`, `setUserData`, `setCustomerUserId`, `setAdditionalData`, `setPushToken`, `capturePayment` and `removePayment` called before `init` are kept in memory and sent after it. Before, they were rejected on iOS, and on Android they waited 10 seconds and failed.
+- Requests saved for one project are never sent to another. After `init` with a different token they wait on the device until that project is used again, for up to 30 days.
 - iOS: the same calls made while `init` is still running are no longer rejected with `NOT_INITIALIZED`.
 
 Run a native rebuild after upgrading.
