@@ -1,3 +1,10 @@
+## 5.5.0
+
+**Changed**
+
+- Android SDK bumped to `io.linkrunner:android-sdk:5.5.0` and iOS SDK to `LinkrunnerKit` 5.5.0. `device_data` now carries build facts (debuggable flag, installer, emulator, App Store environment) so Linkrunner can tell a local or test build from a store install. Every value comes from the OS and none identifies the device or user.
+- No API changes.
+
 ## 5.4.0
 
 **Changed**
